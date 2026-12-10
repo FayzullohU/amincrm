@@ -1,839 +1,602 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amin CRM | CRM Integratsiyasi & Ombor Hisobi</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary: #0f172a;
-            --light: #f8fafc;
-            --gray: #94a3b8;
-            --success: #10b981;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: #f1f5f9;
-            color: #0f172a;
-            line-height: 1.6;
-        }
-        
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        /* Header styles */
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 15px 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .header-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .logo i {
-            color: #ffd43b;
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 25px;
-        }
-        
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            padding: 8px 12px;
-            border-radius: 5px;
-        }
-        
-        nav a:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-        
-        .lang-switcher {
-            display: flex;
-            gap: 8px;
-        }
-        
-        .lang-btn {
-            background: rgba(255, 255, 255, 0.15);
-            border: none;
-            color: white;
-            padding: 8px 15px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-        
-        .lang-btn:hover, .lang-btn.active {
-            background: white;
-            color: var(--primary);
-        }
-        
-        /* Hero Section */
-        .hero {
-            padding: 160px 0 100px;
-            background: linear-gradient(rgba(37, 99, 235, 0.9), rgba(29, 78, 216, 0.9)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            text-align: center;
-        }
-        
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
-        
-        .hero p {
-            font-size: 1.5rem;
-            max-width: 800px;
-            margin: 0 auto 40px;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-        }
-        
-        .cta-button {
-            display: inline-block;
-            background: white;
-            color: var(--primary);
-            padding: 15px 35px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-            background: #eff6ff;
-        }
-        
-        /* Services Section */
-        .services {
-            padding: 100px 0;
-            background: white;
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 60px;
-            font-size: 2.5rem;
-            color: var(--secondary);
-        }
-        
-        .section-title span {
-            color: var(--primary);
-        }
-        
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        
-        .service-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            border: 1px solid #e2e8f0;
-        }
-        
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .service-icon {
-            background: var(--primary);
-            color: white;
-            font-size: 2.5rem;
-            padding: 30px;
-            text-align: center;
-        }
-        
-        .service-content {
-            padding: 30px;
-        }
-        
-        .service-content h3 {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            color: var(--secondary);
-        }
-        
-        /* About Section */
-        .about {
-            padding: 100px 0;
-            background: #f1f5f9;
-        }
-        
-        .about-content {
-            display: flex;
-            align-items: center;
-            gap: 50px;
-        }
-        
-        .about-text {
-            flex: 1;
-        }
-        
-        .about-text h2 {
-            font-size: 2.5rem;
-            margin-bottom: 25px;
-            color: var(--secondary);
-        }
-        
-        .about-text h2 span {
-            color: var(--primary);
-        }
-        
-        .about-text p {
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-        }
-        
-        .about-image {
-            flex: 1;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .about-image img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        
-        /* Contact Section */
-        .contact {
-            padding: 100px 0;
-            background: white;
-        }
-        
-        .contact-container {
-            display: flex;
-            gap: 50px;
-        }
-        
-        .contact-info {
-            flex: 1;
-            background: var(--primary);
-            color: white;
-            padding: 50px;
-            border-radius: 15px;
-        }
-        
-        .contact-info h3 {
-            font-size: 1.8rem;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .contact-info h3 i {
-            color: #ffd43b;
-        }
-        
-        .contact-details {
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-        
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
-        }
-        
-        .contact-item i {
-            font-size: 1.5rem;
-            color: #ffd43b;
-            margin-top: 5px;
-        }
-        
-        .contact-text h4 {
-            font-size: 1.3rem;
-            margin-bottom: 5px;
-        }
-        
-        .contact-form {
-            flex: 1;
-        }
-        
-        .form-group {
-            margin-bottom: 25px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: var(--secondary);
-        }
-        
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 15px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 1rem;
-        }
-        
-        .form-group textarea {
-            height: 150px;
-            resize: vertical;
-        }
-        
-        .submit-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 15px 35px;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .submit-btn:hover {
-            background: var(--primary-dark);
-        }
-        
-        /* Footer */
-        footer {
-            background: var(--secondary);
-            color: white;
-            padding: 60px 0 30px;
-        }
-        
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-bottom: 50px;
-        }
-        
-        .footer-column h3 {
-            font-size: 1.5rem;
-            margin-bottom: 25px;
-            position: relative;
-            padding-bottom: 15px;
-        }
-        
-        .footer-column h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 50px;
-            height: 3px;
-            background: var(--primary);
-        }
-        
-        .footer-links {
-            list-style: none;
-        }
-        
-        .footer-links li {
-            margin-bottom: 12px;
-        }
-        
-        .footer-links a {
-            color: var(--gray);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        
-        .footer-links a:hover {
-            color: white;
-            padding-left: 5px;
-        }
-        
-        .social-icons {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        .social-icons a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            border-radius: 50%;
-            transition: all 0.3s ease;
-        }
-        
-        .social-icons a:hover {
-            background: var(--primary);
-            transform: translateY(-5px);
-        }
-        
-        .copyright {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 992px) {
-            .about-content {
-                flex-direction: column;
-            }
-            
-            .contact-container {
-                flex-direction: column;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .header-container {
-                flex-direction: column;
-                gap: 20px;
-            }
-            
-            nav ul {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero p {
-                font-size: 1.2rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .hero {
-                padding: 140px 0 80px;
-            }
-            
-            .hero h1 {
-                font-size: 2rem;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BieM — Biznes muolaja | Moliya, Audit, ERP va CRM</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #103a99;
+      --accent: #facc15;
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0b2545;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 8px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b2545 0%, #1a56db 100%);
+      color: #ffffff;
+      padding: 76px 0;
+    }
+    .hero-inner { max-width: 760px; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #e2e8f0;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+    .btn-accent { background: var(--accent); color: #0f172a; }
+    .btn-accent:hover { filter: brightness(0.95); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: #ffffff;
+      background: transparent;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .section-title {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .section-desc {
+      color: var(--muted);
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 42px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 19px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 15px; }
+
+    /* Contact Section */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+    .contact-info {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 34px;
+    }
+    .contact-info h2 {
+      font-size: 26px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .c-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .contact-item strong { display: block; font-size: 16px; margin-bottom: 2px; }
+    .contact-link {
+      color: #ffffff;
+      border-bottom: 1px dashed rgba(255,255,255,0.65);
+      padding-bottom: 1px;
+      display: inline-block;
+      margin-right: 10px;
+    }
+    .contact-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Form */
+    .contact-form {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 34px;
+    }
+    .contact-form h3 { font-size: 22px; margin-bottom: 16px; }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    .field input:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 24px 0;
+      font-size: 14px;
+    }
+  </style>
 </head>
 <body>
-    <!-- Header Section -->
-    <header>
-        <div class="container header-container">
-            <div class="logo">
-                <i class="fas fa-chart-line"></i>
-                <span>Amin CRM</span>
-            </div>
-          <nav>
-    <ul>
-        <li><a href="#" data-i18n="home">Bosh sahifa</a></li>
-        <li><a href="#services" data-i18n="services">Xizmatlar</a></li>
-        <li><a href="#about" data-i18n="about">Biz haqimizda</a></li>
-        <li><a href="#contact" data-i18n="contact">Kontakt</a></li>
-        <li><a href="MoySklad.html">MoySklad</a></li>
-    </ul>
-</nav>
-            <div class="lang-switcher">
-                <button class="lang-btn active" data-lang="uz">UZ</button>
-                <button class="lang-btn" data-lang="ru">RU</button>
-                <button class="lang-btn" data-lang="en">EN</button>
-            </div>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">
+      <span class="brand-name">BieM</span>
+      <span class="brand-sub" data-i18n="brand_sub">BIZNES MUOLAJA</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#services" data-i18n="nav_services">Xizmatlar</a>
+      <a href="#clients" data-i18n="nav_clients">Kimlar uchun</a>
+      <a href="#contact" data-i18n="nav_contact">Bog‘lanish</a>
+    </nav>
+
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('uz')">UZ</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="badge" data-i18n="hero_badge">BieM — Biznes muolaja</span>
+    <h1 data-i18n="hero_title">Biznesingizni tizimli boshqaring: Moliya, Audit, ERP va CRM yechimlari</h1>
+    <p data-i18n="hero_desc">Firmalar, korxonalar va savdo obyektlari uchun moliyaviy tahlil, audit, biznes jarayonlarini avtomatlashtirish hamda zamonaviy ERP va CRM tizimlarini joriy etamiz.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-accent" data-i18n="hero_cta">Bepul konsultatsiya olish</a>
+      <a href="#services" class="btn btn-outline" data-i18n="hero_more">Xizmatlar bilan tanishish</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2 class="section-title" data-i18n="services_title">Asosiy xizmatlarimiz</h2>
+    <p class="section-desc" data-i18n="services_desc">Kassadagi tartibsizlik, ombor yo‘qotishlari va nazoratsiz sotuvlarga chek qo‘yib, biznesingizni shaffof tizimga o‘tkazamiz.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3 data-i18n="s1_title">Moliyaviy xizmatlar</h3>
+        <p data-i18n="s1_desc">Pul oqimlari (Cash Flow), foyda va zarar hisobotlari (P&amp;L), xarajatlar nazorati hamda moliyaviy rejalashtirishni yo‘lga qo‘yamiz.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3 data-i18n="s2_title">Biznes va moliya auditi</h3>
+        <p data-i18n="s2_desc">Korxona va savdo nuqtalaridagi mavjud hisob-kitob, ombor qoldiqlari hamda ichki jarayonlarni tekshirib, yo‘qotish nuqtalarini aniqlaymiz.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3 data-i18n="s3_title">Biznes avtomatizatsiya</h3>
+        <p data-i18n="s3_desc">Savdo, ombor, kassa, hisobotlar va Telegram bildirishnomalarini yagona avtomatlashtirilgan tizimga birlashtiramiz.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🏢</div>
+        <h3 data-i18n="s4_title">ERP tizimlarini joriy etish</h3>
+        <p data-i18n="s4_desc">Korxona resurslari, ishlab chiqarish, xaridlar, ombor va moliyani real vaqt rejimida boshqarish imkonini beruvchi ERP yechimlar.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h3 data-i18n="s5_title">CRM tizimlarini o‘rnatish</h3>
+        <p data-i18n="s5_desc">Har bir mijoz va bitim nazorati, sotuv bo‘limi samaradorligi, qayta xaridlar va mijozlar bazasini tizimli yuritish.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <h3 data-i18n="s6_title">Moslashtirish va o‘qitish</h3>
+        <p data-i18n="s6_desc">Tizimlarni aynan sizning biznes modelingizga moslaymiz, xodimlarni o‘qitamiz va doimiy texnik ko‘mak beramiz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="clients" style="background:#ffffff; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0;">
+  <div class="container">
+    <h2 class="section-title" data-i18n="clients_title">Kimlar bilan ishlaymiz?</h2>
+    <p class="section-desc" data-i18n="clients_desc">Har bir soha xususiyatidan kelib chiqib individual tizim yaratamiz.</p>
+    <div class="grid">
+      <div class="card">
+        <h3 data-i18n="c1_title">Savdo obyektlari va do‘konlar</h3>
+        <p data-i18n="c1_desc">Chakana va ulgurji savdo, kassa nazorati, tovar qoldig‘i va tan narx hisobi.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="c2_title">Firmalar va korxonalar</h3>
+        <p data-i18n="c2_desc">Ishlab chiqarish, distribyutorlik, ombor logistikasi va bo‘limlararo moliyaviy nazorat.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="c3_title">Xizmat ko‘rsatish bizneslari</h3>
+        <p data-i18n="c3_desc">Mijozlar oqimi, buyurtmalar ijrosi, CRM nazorati va sof foyda tahlili.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container contact-wrap">
+    <div class="contact-info">
+      <h2>🎧 <span data-i18n="contact_title">Kontakt ma'lumotlari</span></h2>
+
+      <div class="contact-item">
+        <div class="c-badge">✈️</div>
+        <div>
+          <strong>Telegram</strong>
+          <a class="contact-link" href="https://t.me/FayzullohU" target="_blank" rel="noopener noreferrer">@FayzullohU</a>
         </div>
-    </header>
+      </div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <h1 data-i18n="heroTitle">Biznesingizni keyingi bosqichga olib chiqing</h1>
-            <p data-i18n="heroSubtitle">Professional CRM integratsiyasi, ombor hisobi va boshqa IT yechimlar bilan biznesingiz samaradorligini oshiring</p>
-            <a href="#contact" class="cta-button" data-i18n="contactBtn">Bog'lanish</a>
+      <div class="contact-item">
+        <div class="c-badge">📞</div>
+        <div>
+          <strong data-i18n="contact_phone_label">Telefon</strong>
+          <a class="contact-link" href="tel:+998944223332">+998 94 422 33 32</a><br />
+          <a class="contact-link" href="tel:+998903258666">+998 90 325 86 66</a>
         </div>
-    </section>
+      </div>
 
-    <!-- Services Section -->
-    <section id="services" class="services">
-        <div class="container">
-            <h2 class="section-title"><span data-i18n="servicesTitle">Bizning</span> <span data-i18n="servicesTitle2">xizmatlarimiz</span></h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-cogs"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3 data-i18n="service1">CRM tizimlari integratsiyasi</h3>
-                        <p data-i18n="service1Desc">Mavjud CRM tizimingizni yaxshilash, yangi CRM tizimini joriy etish va turli biznes jarayonlarini integratsiya qilish</p>
-                    </div>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-warehouse"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3 data-i18n="service2">Ombor hisobi dasturlari</h3>
-                        <p data-i18n="service2Desc">Omboringizdagi tovarlarni aniq hisobga olish, inventarizatsiya jarayonini avtomatlashtirish va boshqarish</p>
-                    </div>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3 data-i18n="service3">Maxsus IT yechimlar</h3>
-                        <p data-i18n="service3Desc">Sizning biznesingizga moslashtirilgan maxsus dasturiy ta'minot va biznes jarayonlari avtomatizatsiyasi</p>
-                    </div>
-                </div>
-            </div>
+      <div class="contact-item">
+        <div class="c-badge">✉️</div>
+        <div>
+          <strong data-i18n="contact_email_label">Elektron pochta</strong>
+          <a class="contact-link" href="mailto:amincrmglobal@gmail.com">amincrmglobal@gmail.com</a>
         </div>
-    </section>
+      </div>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2><span data-i18n="aboutTitle">Biz haqimizda</span></h2>
-                    <p data-i18n="aboutText1">Amin CRM kompaniyasi sifatli IT yechimlari bilan mijozlarga xizmat ko'rsatib kelmoqda. Bizning asosiy maqsadimiz - bizneslarning samaradorligini oshirish va ularning operatsion jarayonlarini soddalashtirish.</p>
-                    <p data-i18n="aboutText2">4 yildan ortiq tajribaga ega mutaxassislar jamoasi bilan biz turli sohalardagi kompaniyalarga CRM integratsiyasi, ombor boshqaruvi va boshqa IT yechimlarni taklif etamiz.</p>
-                    <p data-i18n="aboutText3">Har bir mijoz biz uchun muhim - biz sizning ehtiyojlaringizga moslashtirilgan individual yondashuvni ta'minlaymiz.</p>
-                </div>
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" alt="Biznes jamoasi">
-                </div>
-            </div>
+      <div class="contact-item">
+        <div class="c-badge">📍</div>
+        <div>
+          <strong data-i18n="contact_addr_label">Manzil</strong>
+          <span data-i18n="contact_addr_val">Qashqadaryo viloyati, Koson tumani</span>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title"><span data-i18n="contactTitle">Biz bilan</span> <span data-i18n="contactTitle2">bog'laning</span></h2>
-            <div class="contact-container">
-                <div class="contact-info">
-                    <h3><i class="fas fa-headset"></i> <span data-i18n="contactInfo">Kontakt ma'lumotlari</span></h3>
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <i class="fab fa-telegram"></i>
-                            <div class="contact-text">
-                                <h4 data-i18n="telegram">Telegram</h4>
-                                <p>@FayzullohU</p>
-                            </div>
-                        </div>
-                        
-                        <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <div class="contact-text">
-                                <h4 data-i18n="phone">Telefon</h4>
-                                <p>+998 94 422 33 32</p>
-                            </div>
-                        </div>
-                        
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <div class="contact-text">
-                                <h4 data-i18n="email">Elektron pochta</h4>
-                                <p>amincrmglobal@gmail.com</p>
-                            </div>
-                        </div>
-                        
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div class="contact-text">
-                                <h4 data-i18n="address">Manzil</h4>
-                                <p data-i18n="addressText">Qashqadaryo viloyati, Koson tumani</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="contact-form">
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <label for="name" data-i18n="formName">Ismingiz</label>
-                            <input type="text" id="name" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="phone" data-i18n="formPhone">Telefon raqamingiz</label>
-                            <input type="tel" id="phone" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="message" data-i18n="formMessage">Xabar</label>
-                            <textarea id="message" required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="submit-btn" data-i18n="formSubmit">Xabarni yuborish</button>
-                    </form>
-                </div>
-            </div>
+    <div class="contact-form">
+      <h3 data-i18n="form_title">Bepul dastlabki tahlil uchun ariza</h3>
+      <form onsubmit="sendToTelegramDirect(event)">
+        <div class="field">
+          <label for="name" data-i18n="form_name">Ismingiz</label>
+          <input type="text" id="name" required placeholder="Fayzulloh" />
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3 data-i18n="footerAbout">Kompaniya haqida</h3>
-                    <p data-i18n="footerAboutText">Biznesingizni rivojlantirish uchun eng ilg'or IT yechimlar va xizmatlar</p>
-                    <div class="social-icons">
-                        <a href="#"><i class="fab fa-telegram"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-                
-                <div class="footer-column">
-                    <h3 data-i18n="footerLinks">Foydali havolalar</h3>
-                    <ul class="footer-links">
-                        <li><a href="#" data-i18n="home">Bosh sahifa</a></li>
-                        <li><a href="#services" data-i18n="services">Xizmatlar</a></li>
-                        <li><a href="#about" data-i18n="about">Biz haqimizda</a></li>
-                        <li><a href="#contact" data-i18n="contact">Kontakt</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-column">
-                    <h3 data-i18n="footerServices">Xizmatlar</h3>
-                    <ul class="footer-links">
-                        <li><a href="#" data-i18n="service1">CRM integratsiyasi</a></li>
-                        <li><a href="#" data-i18n="service2">Ombor hisobi</a></li>
-                        <li><a href="#" data-i18n="service3">IT yechimlar</a></li>
-                        <li><a href="#" data-i18n="serviceOther">Boshqa xizmatlar</a></li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="copyright">
-                <p>&copy; 2025 Amin CRM. <span data-i18n="footerRights">Barcha huquqlar himoyalangan</span>.</p>
-            </div>
+        <div class="field">
+          <label for="phone" data-i18n="form_phone">Telefon raqamingiz</label>
+          <input type="tel" id="phone" required placeholder="+998 90 123 45 67" />
         </div>
-    </footer>
+        <div class="field">
+          <label for="message" data-i18n="form_msg">Biznesingiz yo‘nalishi yoki savolingiz</label>
+          <textarea id="message" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" data-i18n="form_btn">Telegram orqali yuborish</button>
+      </form>
+    </div>
+  </div>
+</section>
 
-    <script>
-        // Tarjimalar obyekti
-        const translations = {
-            uz: {
-                home: "Bosh sahifa",
-                services: "Xizmatlar",
-                about: "Biz haqimizda",
-                contact: "Kontakt",
-                heroTitle: "Biznesingizni keyingi bosqichga olib chiqing",
-                heroSubtitle: "Professional CRM integratsiyasi, ombor hisobi va boshqa IT yechimlar bilan biznesingiz samaradorligini oshiring",
-                contactBtn: "Bog'lanish",
-                servicesTitle: "Bizning",
-                servicesTitle2: "xizmatlarimiz",
-                service1: "CRM tizimlari integratsiyasi",
-                service1Desc: "Mavjud CRM tizimingizni yaxshilash, yangi CRM tizimini joriy etish va turli biznes jarayonlarini integratsiya qilish",
-                service2: "Ombor hisobi dasturlari",
-                service2Desc: "Omboringizdagi tovarlarni aniq hisobga olish, inventarizatsiya jarayonini avtomatlashtirish va boshqarish",
-                service3: "Maxsus IT yechimlar",
-                service3Desc: "Sizning biznesingizga moslashtirilgan maxsus dasturiy ta'minot va biznes jarayonlari avtomatizatsiyasi",
-                aboutTitle: "Biz haqimizda",
-                aboutText1: "Amin CRM kompaniyasi sifatli IT yechimlari bilan mijozlarga xizmat ko'rsatib kelmoqda. Bizning asosiy maqsadimiz - bizneslarning samaradorligini oshirish va ularning operatsion jarayonlarini soddalashtirish.",
-                aboutText2: "4 yildan ortiq tajribaga ega mutaxassislar jamoasi bilan biz turli sohalardagi kompaniyalarga CRM integratsiyasi, ombor boshqaruvi va boshqa IT yechimlarni taklif etamiz.",
-                aboutText3: "Har bir mijoz biz uchun muhim - biz sizning ehtiyojlaringizga moslashtirilgan individual yondashuvni ta'minlaymiz.",
-                contactTitle: "Biz bilan",
-                contactTitle2: "bog'laning",
-                contactInfo: "Kontakt ma'lumotlari",
-                telegram: "Telegram",
-                phone: "Telefon",
-                email: "Elektron pochta",
-                address: "Manzil",
-                addressText: "Qashqadaryo viloyati, Koson tumani",
-                formName: "Ismingiz",
-                formPhone: "Telefon raqamingiz",
-                formMessage: "Xabar",
-                formSubmit: "Xabarni yuborish",
-                footerAbout: "Kompaniya haqida",
-                footerAboutText: "Biznesingizni rivojlantirish uchun eng ilg'or IT yechimlar va xizmatlar",
-                footerLinks: "Foydali havolalar",
-                footerServices: "Xizmatlar",
-                serviceOther: "Boshqa xizmatlar",
-                footerRights: "Barcha huquqlar himoyalangan"
-            },
-            ru: {
-                home: "Главная",
-                services: "Услуги",
-                about: "О нас",
-                contact: "Контакт",
-                heroTitle: "Выведите свой бизнес на новый уровень",
-                heroSubtitle: "Повысьте эффективность своего бизнеса с помощью профессиональной интеграции CRM, складского учета и других IT-решений",
-                contactBtn: "Связаться",
-                servicesTitle: "Наши",
-                servicesTitle2: "услуги",
-                service1: "Интеграция CRM систем",
-                service1Desc: "Улучшение вашей существующей CRM системы, внедрение новой CRM системы и интеграция различных бизнес-процессов",
-                service2: "Программы складского учета",
-                service2Desc: "Точный учет товаров на складе, автоматизация процессов инвентаризации и управления",
-                service3: "Специальные IT решения",
-                service3Desc: "Специализированное программное обеспечение и автоматизация бизнес-процессов, адаптированные под ваш бизнес",
-                aboutTitle: "О нас",
-                aboutText1: "Компания Amin CRM предоставляет качественные IT-решения для клиентов. Наша главная цель - повысить эффективность бизнеса и упростить их операционные процессы.",
-                aboutText2: "Команда специалистов с более чем 10-летним опытом предлагает интеграцию CRM, управление складом и другие IT-решения для компаний из различных отраслей.",
-                aboutText3: "Каждый клиент важен для нас - мы обеспечиваем индивидуальный подход, адаптированный под ваши потребности.",
-                contactTitle: "Свяжитесь",
-                contactTitle2: "с нами",
-                contactInfo: "Контактная информация",
-                telegram: "Telegram",
-                phone: "Телефон",
-                email: "Электронная почта",
-                address: "Адрес",
-                addressText: "Кашкадарьинская область, Касанский район",
-                formName: "Ваше имя",
-                formPhone: "Ваш телефон",
-                formMessage: "Сообщение",
-                formSubmit: "Отправить сообщение",
-                footerAbout: "О компании",
-                footerAboutText: "Самые передовые IT-решения и услуги для развития вашего бизнеса",
-                footerLinks: "Полезные ссылки",
-                footerServices: "Услуги",
-                serviceOther: "Другие услуги",
-                footerRights: "Все права защищены"
-            },
-            en: {
-                home: "Home",
-                services: "Services",
-                about: "About",
-                contact: "Contact",
-                heroTitle: "Take Your Business to the Next Level",
-                heroSubtitle: "Increase your business efficiency with professional CRM integration, warehouse accounting, and other IT solutions",
-                contactBtn: "Get in Touch",
-                servicesTitle: "Our",
-                servicesTitle2: "Services",
-                service1: "CRM Systems Integration",
-                service1Desc: "Improving your existing CRM system, implementing a new CRM system, and integrating various business processes",
-                service2: "Warehouse Management Software",
-                service2Desc: "Accurate inventory tracking, automation of inventory processes and management",
-                service3: "Custom IT Solutions",
-                service3Desc: "Tailored software and business process automation adapted to your business needs",
-                aboutTitle: "About Us",
-                aboutText1: "Amin CRM company provides quality IT solutions to customers. Our main goal is to increase business efficiency and simplify their operational processes.",
-                aboutText2: "With a team of specialists with over 10 years of experience, we offer CRM integration, warehouse management and other IT solutions for companies in various industries.",
-                aboutText3: "Every client is important to us - we provide an individualized approach tailored to your needs.",
-                contactTitle: "Contact",
-                contactTitle2: "Us",
-                contactInfo: "Contact Information",
-                telegram: "Telegram",
-                phone: "Phone",
-                email: "Email",
-                address: "Address",
-                addressText: "Qashqadaryo region, Koson district",
-                formName: "Your Name",
-                formPhone: "Your Phone",
-                formMessage: "Message",
-                formSubmit: "Send Message",
-                footerAbout: "About Company",
-                footerAboutText: "The most advanced IT solutions and services for your business development",
-                footerLinks: "Useful Links",
-                footerServices: "Services",
-                serviceOther: "Other Services",
-                footerRights: "All Rights Reserved"
-            }
-        };
+<footer>
+  <div class="container">
+    © 2026 BieM (Biznes muolaja). <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span>
+  </div>
+</footer>
 
-        // Tilni o'zgartirish funksiyasi
-        function changeLanguage(lang) {
-            // Tanlangan til tugmasini faollashtirish
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.getAttribute('data-lang') === lang) {
-                    btn.classList.add('active');
-                }
-            });
-            
-            // HTML teglarini tarjima qilish
-            document.querySelectorAll('[data-i18n]').forEach(element => {
-                const key = element.getAttribute('data-i18n');
-                if (translations[lang][key]) {
-                    element.textContent = translations[lang][key];
-                }
-            });
-            
-            // HTML lang atributini yangilash
-            document.documentElement.lang = lang;
-        }
+<script>
+  const translations = {
+    uz: {
+      brand_sub: "BIZNES MUOLAJA",
+      nav_services: "Xizmatlar",
+      nav_clients: "Kimlar uchun",
+      nav_contact: "Bog‘lanish",
+      hero_badge: "BieM — Biznes muolaja",
+      hero_title: "Biznesingizni tizimli boshqaring: Moliya, Audit, ERP va CRM yechimlari",
+      hero_desc: "Firmalar, korxonalar va savdo obyektlari uchun moliyaviy tahlil, audit, biznes jarayonlarini avtomatlashtirish hamda zamonaviy ERP va CRM tizimlarini joriy etamiz.",
+      hero_cta: "Bepul konsultatsiya olish",
+      hero_more: "Xizmatlar bilan tanishish",
+      services_title: "Asosiy xizmatlarimiz",
+      services_desc: "Kassadagi tartibsizlik, ombor yo‘qotishlari va nazoratsiz sotuvlarga chek qo‘yib, biznesingizni shaffof tizimga o‘tkazamiz.",
+      s1_title: "Moliyaviy xizmatlar",
+      s1_desc: "Pul oqimlari (Cash Flow), foyda va zarar hisobotlari (P&L), xarajatlar nazorati hamda moliyaviy rejalashtirishni yo‘lga qo‘yamiz.",
+      s2_title: "Biznes va moliya auditi",
+      s2_desc: "Korxona va savdo nuqtalaridagi mavjud hisob-kitob, ombor qoldiqlari hamda ichki jarayonlarni tekshirib, yo‘qotish nuqtalarini aniqlaymiz.",
+      s3_title: "Biznes avtomatizatsiya",
+      s3_desc: "Savdo, ombor, kassa, hisobotlar va Telegram bildirishnomalarini yagona avtomatlashtirilgan tizimga birlashtiramiz.",
+      s4_title: "ERP tizimlarini joriy etish",
+      s4_desc: "Korxona resurslari, ishlab chiqarish, xaridlar, ombor va moliyani real vaqt rejimida boshqarish imkonini beruvchi ERP yechimlar.",
+      s5_title: "CRM tizimlarini o‘rnatish",
+      s5_desc: "Har bir mijoz va bitim nazorati, sotuv bo‘limi samaradorligi, qayta xaridlar va mijozlar bazasini tizimli yuritish.",
+      s6_title: "Moslashtirish va o‘qitish",
+      s6_desc: "Tizimlarni aynan sizning biznes modelingizga moslaymiz, xodimlarni o‘qitamiz va doimiy texnik ko‘mak beramiz.",
+      clients_title: "Kimlar bilan ishlaymiz?",
+      clients_desc: "Har bir soha xususiyatidan kelib chiqib individual tizim yaratamiz.",
+      c1_title: "Savdo obyektlari va do‘konlar",
+      c1_desc: "Chakana va ulgurji savdo, kassa nazorati, tovar qoldig‘i va tan narx hisobi.",
+      c2_title: "Firmalar va korxonalar",
+      c2_desc: "Ishlab chiqarish, distribyutorlik, ombor logistikasi va bo‘limlararo moliyaviy nazorat.",
+      c3_title: "Xizmat ko‘rsatish bizneslari",
+      c3_desc: "Mijozlar oqimi, buyurtmalar ijrosi, CRM nazorati va sof foyda tahlili.",
+      contact_title: "Kontakt ma'lumotlari",
+      contact_phone_label: "Telefon",
+      contact_email_label: "Elektron pochta",
+      contact_addr_label: "Manzil",
+      contact_addr_val: "Qashqadaryo viloyati, Koson tumani",
+      form_title: "Bepul dastlabki tahlil uchun ariza",
+      form_name: "Ismingiz",
+      form_phone: "Telefon raqamingiz",
+      form_msg: "Biznesingiz yo‘nalishi yoki savolingiz",
+      form_btn: "Telegram orqali yuborish",
+      footer_rights: "Barcha huquqlar himoyalangan."
+    },
+    ru: {
+      brand_sub: "БИЗНЕС ТЕРАПИЯ",
+      nav_services: "Услуги",
+      nav_clients: "Для кого",
+      nav_contact: "Контакты",
+      hero_badge: "BieM — Бизнес муолажа",
+      hero_title: "Системное управление бизнесом: Финансы, Аудит, ERP и CRM",
+      hero_desc: "Для фирм, предприятий и торговых объектов: финансовый консалтинг, аудит, автоматизация бизнес-процессов и внедрение современных систем ERP и CRM.",
+      hero_cta: "Бесплатная консультация",
+      hero_more: "Ознакомиться с услугами",
+      services_title: "Наши основные услуги",
+      services_desc: "Устраняем хаос в кассе, потери на складе и неконтролируемые продажи, переводя бизнес на прозрачную систему.",
+      s1_title: "Финансовые услуги",
+      s1_desc: "Настройка учета денежных потоков (Cash Flow), отчетов о прибылях и убытках (P&L), контроля расходов и финансового планирования.",
+      s2_title: "Бизнес и финансовый аудит",
+      s2_desc: "Проверка текущего учета, складских остатков и внутренних процессов на предприятиях и в торговых точках для выявления точек потерь.",
+      s3_title: "Автоматизация бизнеса",
+      s3_desc: "Объединяем продажи, склад, кассу, управленческую отчетность и Telegram-уведомления в единую систему.",
+      s4_title: "Внедрение ERP-систем",
+      s4_desc: "Решения для управления ресурсами предприятия, производством, закупками, складом и финансами в реальном времени.",
+      s5_title: "Внедрение CRM-систем",
+      s5_desc: "Контроль каждого клиента и сделки, повышение эффективности отдела продаж, повторные продажи и ведение клиентской базы.",
+      s6_title: "Настройка и обучение",
+      s6_desc: "Адаптируем системы под вашу бизнес-модель, обучаем сотрудников и обеспечиваем постоянную техническую поддержку.",
+      clients_title: "С кем мы работаем?",
+      clients_desc: "Создаем индивидуальные решения с учетом специфики вашей отрасли.",
+      c1_title: "Торговые объекты и магазины",
+      c1_desc: "Розничная и оптовая торговля, контроль кассы, учет остатков и себестоимости товаров.",
+      c2_title: "Фирмы и предприятия",
+      c2_desc: "Производство, дистрибуция, складская логистика и финансовый контроль между отделами.",
+      c3_title: "Сфера услуг",
+      c3_desc: "Поток клиентов, контроль выполнения заказов, CRM-учет и анализ чистой прибыли.",
+      contact_title: "Контактная информация",
+      contact_phone_label: "Телефон",
+      contact_email_label: "Электронная почта",
+      contact_addr_label: "Адрес",
+      contact_addr_val: "Кашкадарьинская область, Касанский район",
+      form_title: "Заявка на бесплатный первичный анализ",
+      form_name: "Ваше имя",
+      form_phone: "Ваш номер телефона",
+      form_msg: "Сфера вашего бизнеса или вопрос",
+      form_btn: "Отправить через Telegram",
+      footer_rights: "Все права защищены."
+    },
+    en: {
+      brand_sub: "BUSINESS TREATMENT",
+      nav_services: "Services",
+      nav_clients: "Who We Serve",
+      nav_contact: "Contact",
+      hero_badge: "BieM — Biznes muolaja",
+      hero_title: "Systematic Business Management: Finance, Audit, ERP & CRM",
+      hero_desc: "We provide financial services, business auditing, workflow automation, and modern ERP & CRM implementation for companies, enterprises, and retail businesses.",
+      hero_cta: "Get a Free Consultation",
+      hero_more: "Explore Services",
+      services_title: "Our Core Services",
+      services_desc: "Eliminate cash-flow gaps, warehouse losses, and untracked sales by moving your business to a transparent system.",
+      s1_title: "Financial Services",
+      s1_desc: "Structured Cash Flow management, Profit & Loss (P&L) reporting, expense control, and financial planning.",
+      s2_title: "Business & Financial Audit",
+      s2_desc: "Comprehensive review of accounting, inventory balances, and internal workflows to uncover hidden profit leaks.",
+      s3_title: "Business Automation",
+      s3_desc: "Unifying sales, warehouse, cash register, management reports, and Telegram alerts into one automated workflow.",
+      s4_title: "ERP Implementation",
+      s4_desc: "End-to-end ERP solutions to manage enterprise resources, production, procurement, inventory, and finance in real time.",
+      s5_title: "CRM Implementation",
+      s5_desc: "Full visibility over every client and deal, sales team performance tracking, repeat sales, and structured customer databases.",
+      s6_title: "Customization & Training",
+      s6_desc: "Tailoring systems to your exact business model, training your staff, and providing ongoing technical support.",
+      clients_title: "Who We Work With",
+      clients_desc: "We build tailored systems adapted to the specific needs of your industry.",
+      c1_title: "Retail & Commercial Venues",
+      c1_desc: "Retail and wholesale operations, cash desk control, stock tracking, and cost-price accounting.",
+      c2_title: "Companies & Enterprises",
+      c2_desc: "Manufacturing, distribution, warehouse logistics, and cross-departmental financial control.",
+      c3_title: "Service Businesses",
+      c3_desc: "Client pipeline management, order fulfillment, CRM tracking, and net profit analytics.",
+      contact_title: "Contact Information",
+      contact_phone_label: "Phone",
+      contact_email_label: "Email",
+      contact_addr_label: "Address",
+      contact_addr_val: "Kashkadarya region, Koson district",
+      form_title: "Request a Free Initial Analysis",
+      form_name: "Your Name",
+      form_phone: "Phone Number",
+      form_msg: "Your business industry or question",
+      form_btn: "Send via Telegram",
+      footer_rights: "All rights reserved."
+    }
+  };
 
-        // DOM yuklanganda
-        document.addEventListener('DOMContentLoaded', function() {
-            // Tilni o'zgartirish tugmalariga hodisa qo'shish
-            document.querySelectorAll('.lang-btn').forEach(button => {
-                button.addEventListener('click', function() {
-                    const lang = this.getAttribute('data-lang');
-                    changeLanguage(lang);
-                });
-            });
-            
-            // Kontakt formasi uchun
-            document.getElementById('contactForm').addEventListener('submit', function(e) {
-                e.preventDefault();
-                alert(document.querySelector('[data-i18n="formSubmit"]').textContent + ' ' + document.querySelector('[data-i18n="successMsg"]')?.textContent || "Xabaringiz muvaffaqiyatli yuborildi!");
-                this.reset();
-            });
-            
-            // Boshlang'ich tilni o'zbekcha qilish
-            changeLanguage('uz');
-        });
-    </script>
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang] && translations[lang][key]) {
+        el.textContent = translations[lang][key];
+      }
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+    });
+  }
+
+  function sendToTelegramDirect(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    const text = `Assalomu alaykum! Saytdan yangi ariza (BieM):\n\n👤 Ism: ${name}\n📞 Telefon: ${phone}\n📝 Xabar: ${message}`;
+    const url = `https://t.me/FayzullohU?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+</script>
+
 </body>
 </html>
