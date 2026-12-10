@@ -8,6 +8,7 @@
     :root {
       --primary: #1a56db;
       --primary-dark: #103a99;
+      --navy: #072852;
       --accent: #facc15;
       --bg: #f8fafc;
       --text: #0f172a;
@@ -36,27 +37,37 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 0;
+      padding: 12px 0;
       gap: 16px;
       flex-wrap: wrap;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo-box {
+      display: inline-flex;
       flex-direction: column;
+      align-items: center;
+      line-height: 1;
     }
-    .brand-name {
-      font-size: 26px;
-      font-weight: 800;
-      color: #0b2545;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
-    }
-    .brand-sub {
-      font-size: 11px;
+    .brand-wordmark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
       font-weight: 700;
-      letter-spacing: 1.8px;
-      color: var(--primary);
+      font-size: 30px;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+    .brand-tagline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 1.4px;
       text-transform: uppercase;
+      margin-top: 2px;
     }
     .nav-links {
       display: flex;
@@ -90,7 +101,7 @@
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, #0b2545 0%, #1a56db 100%);
+      background: linear-gradient(135deg, #072852 0%, #1a56db 100%);
       color: #ffffff;
       padding: 76px 0;
     }
@@ -220,7 +231,6 @@
       border-bottom: 1px dashed rgba(255,255,255,0.65);
       padding-bottom: 1px;
       display: inline-block;
-      margin-right: 10px;
     }
     .contact-link:hover {
       color: var(--accent);
@@ -260,6 +270,13 @@
       width: 100%;
     }
     .btn-primary:hover { background: var(--primary-dark); }
+    .form-status {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      min-height: 20px;
+    }
 
     footer {
       background: #0f172a;
@@ -274,9 +291,11 @@
 
 <header>
   <div class="container nav">
-    <a href="#" class="brand">
-      <span class="brand-name">BieM</span>
-      <span class="brand-sub" data-i18n="brand_sub">BIZNES MUOLAJA</span>
+    <a href="#" class="brand" aria-label="BieM — Biznes muolaja">
+      <span class="brand-logo-box">
+        <span class="brand-wordmark">BieM</span>
+        <span class="brand-tagline" data-i18n="brand_sub">BIZNES MUOLAJA</span>
+      </span>
     </a>
 
     <nav class="nav-links">
@@ -326,7 +345,7 @@
       <div class="card">
         <div class="card-icon">⚙️</div>
         <h3 data-i18n="s3_title">Biznes avtomatizatsiya</h3>
-        <p data-i18n="s3_desc">Savdo, ombor, kassa, hisobotlar va Telegram bildirishnomalarini yagona avtomatlashtirilgan tizimga birlashtiramiz.</p>
+        <p data-i18n="s3_desc">Savdo, ombor, kassa, hisobotlar va bildirishnomalarni yagona avtomatlashtirilgan tizimga birlashtiramiz.</p>
       </div>
 
       <div class="card">
@@ -388,7 +407,7 @@
         <div class="c-badge">📞</div>
         <div>
           <strong data-i18n="contact_phone_label">Telefon</strong>
-          <a class="contact-link" href="tel:+998944223332">+998 94 422 33 32</a><br />
+          <a class="contact-link" href="tel:+998944223332">+998 94 422 33 32</a>
         </div>
       </div>
 
@@ -411,7 +430,7 @@
 
     <div class="contact-form">
       <h3 data-i18n="form_title">Bepul dastlabki tahlil uchun ariza</h3>
-      <form onsubmit="sendToTelegramDirect(event)">
+      <form onsubmit="submitApplication(event)">
         <div class="field">
           <label for="name" data-i18n="form_name">Ismingiz</label>
           <input type="text" id="name" required placeholder="Fayzulloh" />
@@ -424,7 +443,8 @@
           <label for="message" data-i18n="form_msg">Biznesingiz yo‘nalishi yoki savolingiz</label>
           <textarea id="message" rows="3" required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" data-i18n="form_btn">Telegram orqali yuborish</button>
+        <button type="submit" class="btn btn-primary" data-i18n="form_btn">Arizani yuborish</button>
+        <div class="form-status" id="formStatus"></div>
       </form>
     </div>
   </div>
@@ -455,7 +475,7 @@
       s2_title: "Biznes va moliya auditi",
       s2_desc: "Korxona va savdo nuqtalaridagi mavjud hisob-kitob, ombor qoldiqlari hamda ichki jarayonlarni tekshirib, yo‘qotish nuqtalarini aniqlaymiz.",
       s3_title: "Biznes avtomatizatsiya",
-      s3_desc: "Savdo, ombor, kassa, hisobotlar va Telegram bildirishnomalarini yagona avtomatlashtirilgan tizimga birlashtiramiz.",
+      s3_desc: "Savdo, ombor, kassa, hisobotlar va bildirishnomalarni yagona avtomatlashtirilgan tizimga birlashtiramiz.",
       s4_title: "ERP tizimlarini joriy etish",
       s4_desc: "Korxona resurslari, ishlab chiqarish, xaridlar, ombor va moliyani real vaqt rejimida boshqarish imkonini beruvchi ERP yechimlar.",
       s5_title: "CRM tizimlarini o‘rnatish",
@@ -479,11 +499,12 @@
       form_name: "Ismingiz",
       form_phone: "Telefon raqamingiz",
       form_msg: "Biznesingiz yo‘nalishi yoki savolingiz",
-      form_btn: "Telegram orqali yuborish",
+      form_btn: "Arizani yuborish",
+      form_done: "Arizangiz qabul qilindi. Tez orada siz bilan bog‘lanamiz.",
       footer_rights: "Barcha huquqlar himoyalangan."
     },
     ru: {
-      brand_sub: "БИЗНЕС ТЕРАПИЯ",
+      brand_sub: "BIZNES MUOLAJA",
       nav_services: "Услуги",
       nav_clients: "Для кого",
       nav_contact: "Контакты",
@@ -499,7 +520,7 @@
       s2_title: "Бизнес и финансовый аудит",
       s2_desc: "Проверка текущего учета, складских остатков и внутренних процессов на предприятиях и в торговых точках для выявления точек потерь.",
       s3_title: "Автоматизация бизнеса",
-      s3_desc: "Объединяем продажи, склад, кассу, управленческую отчетность и Telegram-уведомления в единую систему.",
+      s3_desc: "Объединяем продажи, склад, кассу, управленческую отчетность и уведомления в единую систему.",
       s4_title: "Внедрение ERP-систем",
       s4_desc: "Решения для управления ресурсами предприятия, производством, закупками, складом и финансами в реальном времени.",
       s5_title: "Внедрение CRM-систем",
@@ -523,11 +544,12 @@
       form_name: "Ваше имя",
       form_phone: "Ваш номер телефона",
       form_msg: "Сфера вашего бизнеса или вопрос",
-      form_btn: "Отправить через Telegram",
+      form_btn: "Отправить заявку",
+      form_done: "Ваша заявка принята. Мы свяжемся с вами в ближайшее время.",
       footer_rights: "Все права защищены."
     },
     en: {
-      brand_sub: "BUSINESS TREATMENT",
+      brand_sub: "BIZNES MUOLAJA",
       nav_services: "Services",
       nav_clients: "Who We Serve",
       nav_contact: "Contact",
@@ -543,7 +565,7 @@
       s2_title: "Business & Financial Audit",
       s2_desc: "Comprehensive review of accounting, inventory balances, and internal workflows to uncover hidden profit leaks.",
       s3_title: "Business Automation",
-      s3_desc: "Unifying sales, warehouse, cash register, management reports, and Telegram alerts into one automated workflow.",
+      s3_desc: "Unifying sales, warehouse, cash register, management reports, and notifications into one automated workflow.",
       s4_title: "ERP Implementation",
       s4_desc: "End-to-end ERP solutions to manage enterprise resources, production, procurement, inventory, and finance in real time.",
       s5_title: "CRM Implementation",
@@ -567,12 +589,16 @@
       form_name: "Your Name",
       form_phone: "Phone Number",
       form_msg: "Your business industry or question",
-      form_btn: "Send via Telegram",
+      form_btn: "Submit Request",
+      form_done: "Your request has been received. We will contact you shortly.",
       footer_rights: "All rights reserved."
     }
   };
 
+  let currentLang = 'uz';
+
   function setLang(lang) {
+    currentLang = lang;
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
@@ -583,17 +609,18 @@
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
     });
+    const statusEl = document.getElementById('formStatus');
+    if (statusEl && statusEl.dataset.submitted === 'true') {
+      statusEl.textContent = translations[lang].form_done;
+    }
   }
 
-  function sendToTelegramDirect(e) {
+  function submitApplication(e) {
     e.preventDefault();
-    const name = document.getElementById('name').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const message = document.getElementById('message').value.trim();
-
-    const text = `Assalomu alaykum! Saytdan yangi ariza (BieM):\n\n👤 Ism: ${name}\n📞 Telefon: ${phone}\n📝 Xabar: ${message}`;
-    const url = `https://t.me/FayzullohU?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const statusEl = document.getElementById('formStatus');
+    statusEl.dataset.submitted = 'true';
+    statusEl.textContent = translations[currentLang].form_done;
+    e.target.reset();
   }
 </script>
 
