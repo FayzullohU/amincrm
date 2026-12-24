@@ -187,6 +187,49 @@
     .card h3 { font-size: 19px; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 15px; }
 
+    /* MoySklad block */
+    .ms-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .ms-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px 20px;
+      margin: 20px 0 24px;
+    }
+    .ms-list li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--text);
+      font-size: 15px;
+    }
+    .ms-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .ms-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .ms-cta-text {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
     /* Contact Section */
     .contact-wrap {
       display: grid;
@@ -300,6 +343,7 @@
 
     <nav class="nav-links">
       <a href="#services" data-i18n="nav_services">Xizmatlar</a>
+      <a href="#moysklad" data-i18n="nav_moysklad">MoySklad</a>
       <a href="#clients" data-i18n="nav_clients">Kimlar uchun</a>
       <a href="#contact" data-i18n="nav_contact">Bog‘lanish</a>
     </nav>
@@ -364,6 +408,36 @@
         <div class="card-icon">🎓</div>
         <h3 data-i18n="s6_title">Moslashtirish va o‘qitish</h3>
         <p data-i18n="s6_desc">Tizimlarni aynan sizning biznes modelingizga moslaymiz, xodimlarni o‘qitamiz va doimiy texnik ko‘mak beramiz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="moysklad">
+  <div class="container">
+    <div class="ms-box">
+      <h2 class="section-title" style="text-align:left; margin-bottom:10px;" data-i18n="ms_title">
+        MoySklad — savdo, ombor va hisobotlarni avtomatlashtirish
+      </h2>
+      <p style="color:var(--muted); max-width:860px;" data-i18n="ms_desc">
+        Chakana va ulgurji savdo, ombor qoldiqlari, kirim-chiqim, kontragentlar qarzdorligi va kassa harakatini bitta tizimda yuritamiz. MoySklad’ni sozlash bilan birga biznesingizga mos qo‘shimcha integratsiyalar ham qilamiz.
+      </p>
+
+      <ul class="ms-list">
+        <li data-i18n="ms_i1">Ombordagi qoldiqlar, reviziya, tannarx va harakat nazorati</li>
+        <li data-i18n="ms_i2">Chakana (kassa) va ulgurji sotuvlar, qaytarimlar hamda buyurtmalar hisobi</li>
+        <li data-i18n="ms_i3">Mijozlar va yetkazib beruvchilar bo‘yicha qarzlar nazorati</li>
+        <li data-i18n="ms_i4">Telegram-bot orqali kunlik savdo, qoldiq va qarzdorlik hisobotlari (jumladan Excel eksport)</li>
+        <li data-i18n="ms_i5">Avtomatik eslatma/xabarnomalar (masalan, SMS/Telegram) va boshqa CRM/ERP jarayonlari bilan bog‘lash</li>
+      </ul>
+
+      <div class="ms-footer">
+        <span class="ms-cta-text" data-i18n="ms_cta">
+          MoySklad’ni biznesingizga moslab sozlash — bepul dastlabki tahlil uchun ariza qoldiring.
+        </span>
+        <a href="#contact" class="btn btn-primary" style="width:auto;" data-i18n="hero_cta">
+          Bepul konsultatsiya olish
+        </a>
       </div>
     </div>
   </div>
@@ -461,6 +535,7 @@
     uz: {
       brand_sub: "BIZNES MUOLAJA",
       nav_services: "Xizmatlar",
+      nav_moysklad: "MoySklad",
       nav_clients: "Kimlar uchun",
       nav_contact: "Bog‘lanish",
       hero_badge: "BieM — Biznes muolaja",
@@ -482,6 +557,14 @@
       s5_desc: "Har bir mijoz va bitim nazorati, sotuv bo‘limi samaradorligi, qayta xaridlar va mijozlar bazasini tizimli yuritish.",
       s6_title: "Moslashtirish va o‘qitish",
       s6_desc: "Tizimlarni aynan sizning biznes modelingizga moslaymiz, xodimlarni o‘qitamiz va doimiy texnik ko‘mak beramiz.",
+      ms_title: "MoySklad — savdo, ombor va hisobotlarni avtomatlashtirish",
+      ms_desc: "Chakana va ulgurji savdo, ombor qoldiqlari, kirim-chiqim, kontragentlar qarzdorligi va kassa harakatini bitta tizimda yuritamiz. MoySklad’ni sozlash bilan birga biznesingizga mos qo‘shimcha integratsiyalar ham qilamiz.",
+      ms_i1: "Ombordagi qoldiqlar, reviziya, tannarx va harakat nazorati",
+      ms_i2: "Chakana (kassa) va ulgurji sotuvlar, qaytarimlar hamda buyurtmalar hisobi",
+      ms_i3: "Mijozlar va yetkazib beruvchilar bo‘yicha qarzlar nazorati",
+      ms_i4: "Telegram-bot orqali kunlik savdo, qoldiq va qarzdorlik hisobotlari (jumladan Excel eksport)",
+      ms_i5: "Avtomatik eslatma/xabarnomalar (masalan, SMS/Telegram) va boshqa CRM/ERP jarayonlari bilan bog‘lash",
+      ms_cta: "MoySklad’ni biznesingizga moslab sozlash — bepul dastlabki tahlil uchun ariza qoldiring.",
       clients_title: "Kimlar bilan ishlaymiz?",
       clients_desc: "Har bir soha xususiyatidan kelib chiqib individual tizim yaratamiz.",
       c1_title: "Savdo obyektlari va do‘konlar",
@@ -506,6 +589,7 @@
     ru: {
       brand_sub: "BIZNES MUOLAJA",
       nav_services: "Услуги",
+      nav_moysklad: "МойСклад",
       nav_clients: "Для кого",
       nav_contact: "Контакты",
       hero_badge: "BieM — Бизнес муолажа",
@@ -527,6 +611,14 @@
       s5_desc: "Контроль каждого клиента и сделки, повышение эффективности отдела продаж, повторные продажи и ведение клиентской базы.",
       s6_title: "Настройка и обучение",
       s6_desc: "Адаптируем системы под вашу бизнес-модель, обучаем сотрудников и обеспечиваем постоянную техническую поддержку.",
+      ms_title: "МойСклад — автоматизация продаж, склада и учета",
+      ms_desc: "Настраиваем учет розничных и оптовых продаж, остатков на складе, приходов-расходов, взаиморасчетов с контрагентами и движения денег в единой системе. Дополняем базовую настройку кастомными интеграциями под задачи бизнеса.",
+      ms_i1: "Контроль остатков, ревизии, себестоимости и движения товаров",
+      ms_i2: "Учет розницы (касса), отгрузок, возвратов и заказов",
+      ms_i3: "Контроль долгов клиентов и поставщиков",
+      ms_i4: "Telegram-боты для ежедневных отчетов по продажам, остаткам и задолженностям (включая выгрузку в Excel)",
+      ms_i5: "Автоматические уведомления и связка с CRM/ERP-процессами",
+      ms_cta: "Внедрение МойСклад под ваш формат работы — оставьте заявку на бесплатный первичный разбор.",
       clients_title: "С кем мы работаем?",
       clients_desc: "Создаем индивидуальные решения с учетом специфики вашей отрасли.",
       c1_title: "Торговые объекты и магазины",
@@ -551,6 +643,7 @@
     en: {
       brand_sub: "BIZNES MUOLAJA",
       nav_services: "Services",
+      nav_moysklad: "MoySklad",
       nav_clients: "Who We Serve",
       nav_contact: "Contact",
       hero_badge: "BieM — Biznes muolaja",
@@ -572,6 +665,14 @@
       s5_desc: "Full visibility over every client and deal, sales team performance tracking, repeat sales, and structured customer databases.",
       s6_title: "Customization & Training",
       s6_desc: "Tailoring systems to your exact business model, training your staff, and providing ongoing technical support.",
+      ms_title: "MoySklad — Sales, Inventory & Reporting Automation",
+      ms_desc: "We configure retail and wholesale sales, stock balances, incoming/outgoing goods, counterparty debts, and cash movements in one system—paired with custom integrations tailored to your operations.",
+      ms_i1: "Real-time stock tracking, stocktakes, cost-of-goods accounting, and movement control",
+      ms_i2: "Retail POS, shipments, returns, and order workflows",
+      ms_i3: "Accounts receivable and payable tracking",
+      ms_i4: "Telegram bots for daily sales, stock, and debt reports (including Excel exports)",
+      ms_i5: "Automated reminders/notifications and connections to CRM/ERP workflows",
+      ms_cta: "Tailored MoySklad setup for your business — submit a request for a free initial review.",
       clients_title: "Who We Work With",
       clients_desc: "We build tailored systems adapted to the specific needs of your industry.",
       c1_title: "Retail & Commercial Venues",
